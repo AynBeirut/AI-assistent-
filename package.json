@@ -1,0 +1,16 @@
+{
+  "name": "aynbeirut-ai-agent",
+  "version": "1.0.0",
+  "description": "Custom AI agent for AynBeirut with multi-provider support (OpenAI, Claude, DeepSeek)",
+  "scripts": {
+    "install": "pip install -r requirements.txt",
+    "dev": "uvicorn src.api.server:app --reload --host 0.0.0.0 --port 8000",
+    "start": "uvicorn src.api.server:app --host 0.0.0.0 --port 8000",
+    "test": "pytest tests/ -v",
+    "lint": "ruff check src/ tests/",
+    "format": "black src/ tests/"
+  },
+  "keywords": ["ai", "agent", "openai", "claude", "deepseek", "chatbot"],
+  "author": "AynBeirut",
+  "license": "MIT"
+}

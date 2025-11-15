@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AynBeirut AI Assistant</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0B4F6C;
+      --primary-dark: #062F3D;
+      --accent: #1C7ED6;
+      --bg: #F3F7FB;
+      --text: #062F3D;
+      --white: #ffffff;
+      --gray: #9ca3af;
+      --border: #d0d8df;
+      --gradient: linear-gradient(135deg, #0B4F6C 0%, #1C7ED6 100%);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Chat Container */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+
+    /* Header */
+    .chat-header {
+      background: var(--gradient);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(11,79,108,0.35);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .logo img, .logo svg { 
+      width: 100%; 
+      height: 100%; 
+      display: block;
+      border-radius: 8px;
+    }
+
+    .header-text h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Messages Area */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .message.bot .message-avatar {
+      background: var(--primary);
+      color: var(--white);
+      border: 2px solid var(--accent);
+    }
+
+    .message.user .message-avatar {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .message-content {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      line-height: 1.5;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .message.bot .message-content {
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .message.user .message-content {
+      background: var(--primary);
+      color: var(--white);
+      border-top-right-radius: 4px;
+      box-shadow: 0 2px 6px rgba(11,79,108,0.25);
+    }
+
+    .message-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .message-actions button {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .message-actions button:hover {
+      background: var(--bg);
+      border-color: var(--primary);
+    }
+
+    .typing {
+      display: flex;
+      gap: 4px;
+      padding: 12px;
+    }
+
+    .typing span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gray);
+      animation: typing 1.4s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+    }
+
+    /* Input Area */
+    .chat-input-container {
+      padding: 16px 20px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 12px 20px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    .send-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--gradient);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(11,79,108,0.3);
+    }
+
+    .send-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .welcome-message {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+    }
+
+    .welcome-message h2 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .suggestion-chip {
+      background: var(--white);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 22px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.25s;
+      color: var(--primary-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .suggestion-chip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.25s;
+      z-index: 0;
+    }
+
+    .suggestion-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(11,79,108,0.25);
+    }
+    .suggestion-chip:hover::after { opacity: 1; }
+    .suggestion-chip:hover { color: #fff; }
+
+    .error-message {
+      background: #fee;
+      border: 1px solid #fcc;
+      color: #c33;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="logo" aria-label="AynBeirut Logo">
+        <img src="/assets/brand/logo-primary.png" alt="AynBeirut Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none" width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="abGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0B4F6C" />
+              <stop offset="100%" stop-color="#1C7ED6" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="120" height="120" rx="24" fill="url(#abGrad)" />
+          <text x="60" y="72" font-family="Segoe UI,Roboto,Arial" font-size="54" font-weight="600" fill="#F3F7FB" text-anchor="middle" letter-spacing="1">AB</text>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>AynBeirut Assistant</h1>
+        <p>Ask about AynBeirut AI, websites, e‑commerce & automation</p>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <div class="welcome-message">
+        <h2>👋 Welcome to AynBeirut!</h2>
+        <p>I'm here to help you with our AI automation and digital services.</p>
+        <div class="suggestions">
+          <div class="suggestion-chip" onclick="sendSuggestion('What AI services does AynBeirut offer?')">
+            🤖 AI Services
+          </div>
+          <div class="suggestion-chip" onclick="sendSuggestion('Tell me about your website packages')">
+            🌐 Websites & Apps
+          </div>
+          <div class="suggestion-chip" onclick="sendSuggestion('How much does an AI chatbot cost?')">
+            💰 Pricing
+          </div>
+          <div class="suggestion-chip" onclick="sendSuggestion('Show me your portfolio')">
+            📂 Portfolio
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-container">
+      <input 
+        type="text" 
+        class="chat-input" 
+        id="chatInput" 
+        placeholder="Ask about our services..."
+        onkeypress="handleKeyPress(event)"
+      >
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    const messagesContainer = document.getElementById('messages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(text, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+      
+      messageDiv.innerHTML = `
+        <div class="message-avatar">${isUser ? 'U' : 'AB'}</div>
+        <div>
+          <div class="message-content">${text}</div>
+          ${!isUser ? `
+            <div class="message-actions">
+              <button onclick="copyMessage(this)">📋 Copy</button>
+              <button onclick="downloadMessage(this)">⬇ Download</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTyping() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message bot';
+      typingDiv.id = 'typing-indicator';
+      typingDiv.innerHTML = `
+        <div class="message-avatar">AB</div>
+        <div class="message-content typing">
+          <span></span><span></span><span></span>
+        </div>
+      `;
+      messagesContainer.appendChild(typingDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTyping() {
+      const typing = document.getElementById('typing-indicator');
+      if (typing) typing.remove();
+    }
+
+    async function sendMessage() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // Clear input
+      chatInput.value = '';
+      sendBtn.disabled = true;
+
+      // Add user message
+      addMessage(message, true);
+
+      // Show typing
+      showTyping();
+
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            message,
+            html_email: false,
+            location: detectLocation()
+          })
+        });
+
+        if (!response.ok) throw new Error('Failed to get response');
+
+        const data = await response.json();
+        hideTyping();
+        
+        // Format response with line breaks
+        const formattedContent = data.content.replace(/\n/g, '<br>');
+        addMessage(formattedContent);
+
+      } catch (error) {
+        hideTyping();
+        addMessage('Sorry, I encountered an error. Please try again.', false);
+        console.error(error);
+      } finally {
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    function sendSuggestion(text) {
+      chatInput.value = text;
+      sendMessage();
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function copyMessage(btn) {
+      const messageContent = btn.closest('div').previousElementSibling.innerHTML.replace(/<br>/g, '\n');
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = messageContent;
+      const text = tempDiv.textContent || tempDiv.innerText;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.innerHTML = '📋 Copy', 2000);
+      });
+    }
+
+    function downloadMessage(btn) {
+      const messageContent = btn.closest('div').previousElementSibling.innerHTML.replace(/<br>/g, '\n');
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = messageContent;
+      const text = tempDiv.textContent || tempDiv.innerText;
+      
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aynbeirut-response.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function detectLocation() {
+      // Simple timezone-based detection (can be improved)
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz.includes('Beirut')) return 'Lebanon';
+      if (tz.includes('Dubai') || tz.includes('Abu_Dhabi')) return 'UAE';
+      if (tz.includes('Riyadh')) return 'KSA';
+      if (tz.includes('Qatar')) return 'Qatar';
+      return 'Global';
+    }
+
+    // Focus input on load
+    window.addEventListener('load', () => chatInput.focus());
+  </script>
+</body>
+</html>

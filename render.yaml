@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: aynbeirut-ai-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python simple_api.py
+    envVars:
+      - key: AI_PROVIDER
+        value: deepseek
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: ALLOWED_ORIGINS
+        value: https://aynbeirut.com,https://www.aynbeirut.com
+      - key: DEEPSEEK_API_KEY
+        sync: false  # You'll add this manually in dashboard

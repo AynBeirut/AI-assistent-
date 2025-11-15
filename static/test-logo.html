@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Logo Test</title>
+  <style>
+    body { 
+      margin: 40px; 
+      background: #f0f0f0; 
+      font-family: system-ui;
+    }
+    .test-container {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 2px solid #333;
+    }
+    .logo-on-gradient {
+      background: linear-gradient(135deg, #0B4F6C 0%, #1C7ED6 100%);
+      padding: 20px;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: inline-block;
+      border: 2px solid red; /* Debug border */
+    }
+    .logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Logo Visibility Test</h1>
+  
+  <div class="test-container">
+    <h2>Test 1: Logo on White Background</h2>
+    <div class="logo">
+      <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0B4F6C" />
+            <stop offset="100%" stop-color="#1C7ED6" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="120" height="120" rx="24" fill="url(#grad1)" />
+        <text x="60" y="72" font-family="Segoe UI,Roboto,Arial" font-size="54" font-weight="600" fill="#F3F7FB" text-anchor="middle" letter-spacing="1">AB</text>
+      </svg>
+    </div>
+    <p>Red border shows container boundary. Logo should be visible.</p>
+  </div>
+
+  <div class="test-container logo-on-gradient">
+    <h2 style="color: white;">Test 2: Logo on Blue Gradient (like header)</h2>
+    <div class="logo" style="background: white; padding: 4px; border-radius: 12px;">
+      <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0B4F6C" />
+            <stop offset="100%" stop-color="#1C7ED6" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="120" height="120" rx="24" fill="url(#grad2)" />
+        <text x="60" y="72" font-family="Segoe UI,Roboto,Arial" font-size="54" font-weight="600" fill="#F3F7FB" text-anchor="middle" letter-spacing="1">AB</text>
+      </svg>
+    </div>
+    <p style="color: white;">With white background to make it visible on gradient.</p>
+  </div>
+
+  <div class="test-container">
+    <h2>Test 3: Alternative - White Background Logo</h2>
+    <div class="logo">
+      <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0B4F6C" />
+            <stop offset="100%" stop-color="#1C7ED6" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="120" height="120" rx="24" fill="white" />
+        <text x="60" y="72" font-family="Segoe UI,Roboto,Arial" font-size="54" font-weight="600" fill="url(#grad3)" text-anchor="middle" letter-spacing="1">AB</text>
+      </svg>
+    </div>
+    <p>White background with gradient text instead.</p>
+  </div>
+
+</body>
+</html>

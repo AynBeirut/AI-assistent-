@@ -1,0 +1,15 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AynBeirut Logo">
+  <defs>
+    <linearGradient id="abGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F6C" />
+      <stop offset="100%" stop-color="#1C7ED6" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="120" height="120" rx="24" fill="url(#abGrad)" />
+  <g fill="#F3F7FB" font-family="Segoe UI,Roboto,Arial" font-weight="600" font-size="54" text-anchor="middle">
+    <text x="60" y="72" letter-spacing="1">AB</text>
+  </g>
+  <style>
+    @media(prefers-color-scheme:dark){ text{fill:#fff} }
+  </style>
+</svg>

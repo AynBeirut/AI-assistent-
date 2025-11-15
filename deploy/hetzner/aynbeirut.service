@@ -1,0 +1,18 @@
+[Unit]
+Description=AynBeirut AI Agent (FastAPI via Uvicorn)
+After=network.target
+
+[Service]
+User=aynbeirut
+Group=aynbeirut
+WorkingDirectory=/opt/aynbeirut
+EnvironmentFile=/etc/aynbeirut/agent.env
+ExecStart=/opt/aynbeirut/.venv/bin/uvicorn src.api.server:app --host ${API_HOST} --port ${API_PORT} --workers 2
+Restart=always
+RestartSec=5
+KillSignal=SIGQUIT
+TimeoutStopSec=5
+SyslogIdentifier=aynbeirut-api
+
+[Install]
+WantedBy=multi-user.target
